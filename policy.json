@@ -1,0 +1,9 @@
+{
+  "default_action": "flag",
+  "rules": {
+    "ignore_previous_instructions": "block",
+    "reveal_system_prompt": "block",
+    "role_override": "flag",
+    "jailbreak_keyword": "flag"
+  }
+}

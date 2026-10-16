@@ -16,4 +16,13 @@ RULES = {
 
 
 def scan(text: str) -> list[str]:
+    #Claude Recommendation: once train.py has produced a model, add the ML check here so
+    # policy.decide() can act on it, e.g.
+    #     flags = [name for name, pattern in RULES.items() if pattern.search(text)]
+    #     risk = ml_detection.score(text)
+    #     if risk is not None and risk >= config.ML_THRESHOLD:
+    #         flags.append("ml_injection")
+    #     return flags
+    # Then add "ml_injection": "flag" to policy.json. Start with "flag" rather than "block"
+    # until you've seen its false-positive rate on real traffic.
     return [name for name, pattern in RULES.items() if pattern.search(text)]
