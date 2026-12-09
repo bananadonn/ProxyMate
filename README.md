@@ -1,5 +1,8 @@
 # ProxyMate
 
+An LLM security proxy: see **[docs/ProxyMate_Documentation.md](docs/ProxyMate_Documentation.md)** for the
+architecture, detection results and next steps.
+
 ## Running ProxyMate
 
 The trained threat model (DeBERTa-v3, 738 MB) is too large for GitHub, so it lives on Hugging Face:
