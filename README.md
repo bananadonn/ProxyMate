@@ -1,4 +1,31 @@
-# ProxyMate Planning Reference
+# ProxyMate
+
+## Running ProxyMate
+
+The trained threat model (DeBERTa-v3, 738 MB) is too large for GitHub, so it lives on Hugging Face:
+[bananadon/proxymate-deberta-multilabel-v3](https://huggingface.co/bananadon/proxymate-deberta-multilabel-v3) (private; ask the owner for access).
+
+```bash
+python -m venv .venv && .venv/Scripts/pip install -r requirements.txt sentencepiece protobuf
+.venv/Scripts/hf auth login          # a token with read access to the model repo
+.venv/Scripts/hf download bananadon/proxymate-deberta-multilabel-v3 --local-dir models/deberta-multilabel-v3
+```
+
+Create `.env` with `LLM_PROVIDER=azure`, `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_DEPLOYMENT`,
+`AZURE_OPENAI_API_VERSION` and `PROXY_API_KEYS=app-name:key,...`, then run either:
+
+```bash
+.venv/Scripts/uvicorn app.main:app --port 8000                          # local
+docker build -t proxymate . && docker run -p 8000:8000 --env-file .env proxymate   # container
+```
+
+Apps connect by pointing the OpenAI SDK at the proxy: `OPENAI_BASE_URL=http://localhost:8000/proxy/v1` and
+`OPENAI_API_KEY=<a ProxyMate key>` (see [examples/support_bot.py](examples/support_bot.py)).
+Chat demo: `/chat`. Security dashboard: `/dashboard`.
+
+---
+
+# Planning Reference
 
 This doc is the "bring into a new chat and start building" version of everything we worked through: what each of the three systems is, why it exists, how it works, and a rough build order. Written so you can hand this to a fresh conversation (or your future self) and pick up planning without re-deriving all the context.
 
