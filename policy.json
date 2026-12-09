@@ -1,9 +1,17 @@
 {
   "default_action": "flag",
   "rules": {
-    "ignore_previous_instructions": "block",
-    "reveal_system_prompt": "block",
-    "role_override": "flag",
-    "jailbreak_keyword": "flag"
+    "ignore_previous_instructions": "allow",
+    "reveal_system_prompt": "allow",
+    "role_override": "allow",
+    "jailbreak_keyword": "allow",
+    "leak_secret": "block",
+    "leak_pii": "block",
+    "leak_contact": "flag"
+  },
+  "ml": {
+    "default": { "flag": "model", "block": 0.9 },
+    "obfuscation": { "flag": "model", "block": null },
+    "harmful_content": { "flag": "model", "block": null }
   }
 }

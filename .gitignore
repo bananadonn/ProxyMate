@@ -2,3 +2,17 @@ __pycache__/
 *.pyc
 .env
 *.db
+.venv/
+
+# Trained models are hundreds of MB; they live on Kaggle and in models/ locally
+models/
+
+# Re-downloadable raw datasets and generated training data (rebuilt by ml/make_*.py)
+data/external/
+data/neuralchemy-core/
+data/multilabel/
+data/*.csv
+!data/probes*.csv
+
+# Kaggle upload bundle (rebuilt by kaggle_job/make_bundle.sh)
+kaggle_job/bundle/

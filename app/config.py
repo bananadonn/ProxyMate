@@ -22,14 +22,22 @@ AZURE_OPENAI_API_VERSION = os.getenv("AZURE_OPENAI_API_VERSION", "")
 
 DB_PATH = os.getenv("DB_PATH", "proxymate.db")
 
+# API keys for apps calling the proxy, "app-name:key,other-app:key2". Apps send them the way the
+# OpenAI SDK does (Authorization: Bearer <key>), and the app name is logged with every event.
+# Empty = no authentication (local development only).
+PROXY_API_KEYS = {
+    key.strip(): name.strip()
+    for name, _, key in (entry.partition(":") for entry in os.getenv("PROXY_API_KEYS", "").split(","))
+    if key.strip()
+}
+
 # Store full request/response text in the events table (handy for development;
 # turn off when prompts may contain sensitive data).
 LOG_CONTENT = os.getenv("LOG_CONTENT", "1") == "1"
 LOG_CONTENT_MAX_CHARS = int(os.getenv("LOG_CONTENT_MAX_CHARS", "20000"))
 
-# Prompt-injection classifier (written by train.py, loaded by app/ml_detection.py)
-ML_MODEL_PATH = os.getenv("ML_MODEL_PATH", "models/injection-baseline.joblib")
-#Claude Recommendation: choose this from the validation set (sklearn's precision_recall_curve)
-# rather than leaving it at 0.5. A proxy blocks real users on false positives, so you'll
-# likely want a higher threshold that trades a little recall for fewer false alarms.
-ML_THRESHOLD = float(os.getenv("ML_THRESHOLD", "0.5"))
+# Fine-tuned multi-label threat model (a folder from train_multilabel.py, loaded by app/ml_detection.py).
+# Score cut-offs per threat live in policy.json "ml", not here.
+ML_MODEL_PATH = os.getenv("ML_MODEL_PATH") or str(
+    Path(__file__).resolve().parent.parent / "models" / "deberta-multilabel-v3"
+)

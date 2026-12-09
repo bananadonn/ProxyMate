@@ -1,5 +1,11 @@
-fastapi
-uvicorn
-httpx
-openai
-python-dotenv
+fastapi==0.143.3
+starlette==1.8.0
+uvicorn==0.54.0
+httpx==0.28.1
+openai==3.32.0
+python-dotenv==1.2.4
+torch==2.15.0
+transformers==5.25.1
+tokenizers==0.23.3
+# FastAPI's built-in telemetry breaks with opentelemetry-api 1.46 (get_logger signature change)
+opentelemetry-api==1.45.1

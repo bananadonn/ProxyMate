@@ -66,13 +66,14 @@ def log_event(
     source: str = "proxy",
     request_id: str | None = None,
     content: str | None = None,
+    risk_score: float | None = None,
 ) -> None:
     conn = sqlite3.connect(config.DB_PATH)
     try:
         conn.execute(
             "INSERT INTO events (event_id, timestamp, source, actor_id, event_type, "
-            "payload_summary, flags, action, request_id, content) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "payload_summary, flags, action, request_id, content, risk_score) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 str(uuid.uuid4()),
                 datetime.now(timezone.utc).isoformat(),
@@ -84,6 +85,7 @@ def log_event(
                 action,
                 request_id,
                 content,
+                risk_score,
             ),
         )
         conn.commit()

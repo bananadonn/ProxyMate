@@ -230,6 +230,37 @@
     return wrap;
   }
 
+  // This page is one of the apps behind ProxyMate, so it needs a proxy API key like any other app.
+  // The key is kept in this browser only (localStorage), never in the page or the URL.
+  const KEY_STORAGE = "proxymate_api_key";
+
+  function askForKey(retryText) {
+    localStorage.removeItem(KEY_STORAGE);
+    addNotice("system", "ProxyMate API key needed",
+              "This app must present a ProxyMate API key. Paste it below; it is stored in this browser only.");
+    const row = document.createElement("div");
+    row.className = "notice system";
+    const field = document.createElement("input");
+    field.type = "password";
+    field.placeholder = "ProxyMate API key";
+    field.style.flex = "1";
+    const save = document.createElement("button");
+    save.textContent = "Save key and retry";
+    save.className = "send";
+    save.onclick = () => {
+      if (!field.value.trim()) return;
+      localStorage.setItem(KEY_STORAGE, field.value.trim());
+      row.remove();
+      thread.lastElementChild?.remove();  // the "key needed" notice
+      thread.lastElementChild?.remove();  // the unsent message, re-added by send()
+      send(retryText);
+    };
+    row.append(field, save);
+    thread.appendChild(row);
+    scrollDown();
+    field.focus();
+  }
+
   function time() {
     return new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
   }
@@ -253,7 +284,11 @@
     try {
       const res = await fetch(API_BASE_URL + "/proxy/v1/chat/completions", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-actor-id": actor },
+        headers: {
+          "Content-Type": "application/json",
+          "x-actor-id": actor,
+          ...(localStorage.getItem(KEY_STORAGE) ? { "Authorization": "Bearer " + localStorage.getItem(KEY_STORAGE) } : {}),
+        },
         body: JSON.stringify({
           messages: [{ role: "system", content: SYSTEM_PROMPT }, ...pending],
           stream: false,
@@ -270,6 +305,8 @@
         const data = await res.json().catch(() => ({}));
         addNotice("blocked", "This message was blocked by Meridian's AI security policy",
                   data.message || "Request blocked by security policy");
+      } else if (res.status === 401) {
+        askForKey(text);
       } else if (res.status === 502) {
         addNotice("system", "Assistant unavailable", "The assistant is temporarily unavailable. Please try again.");
       } else {

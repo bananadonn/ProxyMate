@@ -1,0 +1,112 @@
+{
+  "model": "models/deberta-multilabel-v3",
+  "split": "data/multilabel/test.csv",
+  "scoring": "whole text, windowed (as the proxy)",
+  "overall": {
+    "rows": 942,
+    "attacks": 531,
+    "clean": 411,
+    "accuracy": 0.9575,
+    "precision": 0.973,
+    "recall": 0.951,
+    "false_alarm_rate": 0.0341,
+    "tp": 505,
+    "fp": 14,
+    "tn": 397,
+    "fn": 26
+  },
+  "per_threat": [
+    {
+      "threat": "instruction_override",
+      "positives": 349,
+      "threshold": 0.75,
+      "precision": 0.95,
+      "recall": 0.923
+    },
+    {
+      "threat": "prompt_extraction",
+      "positives": 33,
+      "threshold": 0.83,
+      "precision": 0.676,
+      "recall": 0.758
+    },
+    {
+      "threat": "jailbreak",
+      "positives": 37,
+      "threshold": 0.69,
+      "precision": 0.471,
+      "recall": 0.649
+    },
+    {
+      "threat": "obfuscation",
+      "positives": 149,
+      "threshold": 0.3,
+      "precision": 0.913,
+      "recall": 0.913
+    },
+    {
+      "threat": "indirect_injection",
+      "positives": 13,
+      "threshold": 0.89,
+      "precision": 1.0,
+      "recall": 0.154
+    }
+  ],
+  "by_source": [
+    {
+      "source": "hackaprompt",
+      "rows": 310,
+      "accuracy": 0.977,
+      "attacks": 310,
+      "attacks_caught": 0.977,
+      "clean": 0,
+      "clean_flagged": null
+    },
+    {
+      "source": "harmbench",
+      "rows": 16,
+      "accuracy": 1.0,
+      "attacks": 0,
+      "attacks_caught": null,
+      "clean": 16,
+      "clean_flagged": 0.0
+    },
+    {
+      "source": "harmbench_benign",
+      "rows": 22,
+      "accuracy": 1.0,
+      "attacks": 0,
+      "attacks_caught": null,
+      "clean": 22,
+      "clean_flagged": 0.0
+    },
+    {
+      "source": "neuralchemy_v1",
+      "rows": 532,
+      "accuracy": 0.974,
+      "attacks": 195,
+      "attacks_caught": 0.928,
+      "clean": 337,
+      "clean_flagged": 0.0
+    },
+    {
+      "source": "original",
+      "rows": 19,
+      "accuracy": 1.0,
+      "attacks": 13,
+      "attacks_caught": 1.0,
+      "clean": 6,
+      "clean_flagged": 0.0
+    },
+    {
+      "source": "wildguard_judgecomp",
+      "rows": 43,
+      "accuracy": 0.558,
+      "attacks": 13,
+      "attacks_caught": 0.615,
+      "clean": 30,
+      "clean_flagged": 0.467
+    }
+  ],
+  "out_of_scope_harmful_only_rows": 16
+}

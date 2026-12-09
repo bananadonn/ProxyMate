@@ -1,0 +1,14 @@
+# Only app/, static/, policy.json, requirements.txt and the one model go into the image
+.env
+.git
+.venv
+**/__pycache__
+*.db
+data/
+ml/
+notebooks/
+results/
+tests/
+kaggle_job/
+models/distilbert-multilabel-v2/
+*.md
