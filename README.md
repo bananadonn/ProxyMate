@@ -90,8 +90,8 @@ still caught.
 - **Synthetic prompts:** attack types the real datasets lacked, plus harmless look-alikes ("ignore the typos in my
   essay", prompts containing fake keys) and prompts earlier versions got wrong.
 
-Trained on a free Kaggle T4 GPU in about 37 minutes. The model files are hosted privately on Hugging Face
-(`bananadon/proxymate-deberta-multilabel-v3`).
+Trained on a free Kaggle T4 GPU in about 37 minutes. The model is public on Hugging Face:
+[bananadon/proxymate-deberta-multilabel-v3](https://huggingface.co/bananadon/proxymate-deberta-multilabel-v3).
 
 ### Results
 
@@ -164,7 +164,7 @@ OPENAI_API_KEY=<ProxyMate key> python examples/support_bot.py
 ```bash
 python -m venv .venv
 .venv/Scripts/pip install -r requirements.txt sentencepiece protobuf   # .venv/bin on macOS/Linux
-.venv/Scripts/hf auth login                                            # needs read access to the model repo
+.venv/Scripts/hf auth login                                            # optional: the model repo is public
 .venv/Scripts/hf download bananadon/proxymate-deberta-multilabel-v3 --local-dir models/deberta-multilabel-v3
 ```
 
